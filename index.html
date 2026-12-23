@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>TravelKG — Luxury Edition 12.0</title>
+
+<style>
+:root{
+--bg:#fff;--surface:#f5f7fb;--card:#fff;
+--text:#172033;--muted:#7d8797;
+--line:#e8edf3;--blue:#246bfe;
+--shadow:0 12px 40px #17203312;
+}
+body.dark{
+--bg:#101722;--surface:#172231;--card:#1b293a;
+--text:#f3f6fb;--muted:#a7b1c1;
+--line:#2b394a;--blue:#6c9cff;
+--shadow:0 12px 40px #0004;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;background:var(--bg);
+color:var(--text);transition:.25s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+min-height:72px;position:sticky;top:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;
+padding:12px 6%;background:var(--bg);
+border-bottom:1px solid var(--line);gap:12px;
+}
+.logo{font-size:27px;font-weight:900;white-space:nowrap}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:18px}
+nav a,.mobile-nav a{
+text-decoration:none;color:var(--muted);font-size:14px;
+}
+.head-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{
+border:0;border-radius:11px;padding:11px;
+background:var(--surface);color:var(--text);
+}
+select.lang{
+max-width:115px;padding:10px 7px;
+border:1px solid var(--line);border-radius:10px;
+background:var(--surface);color:var(--text);
+}
+.menu-btn{display:none}
+.hero{
+width:88%;max-width:1450px;min-height:510px;
+margin:28px auto 65px;border-radius:27px;
+background:linear-gradient(90deg,#07111ddd,#07111d30),
+url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600") center/cover;
+display:flex;align-items:center;padding:55px;color:white;
+}
+.hero-content{max-width:610px}
+.eyebrow{font-size:12px;letter-spacing:4px;font-weight:bold;color:#bcd4ff}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:22px 0}
+.hero p{line-height:1.8;color:#e5eaf1;margin-bottom:25px}
+.primary{
+background:var(--blue);color:white;border:0;
+border-radius:11px;padding:14px 21px;font-weight:bold;
+}
+main{width:88%;max-width:1400px;margin:auto}
+section{margin-bottom:75px;scroll-margin-top:100px}
+.section-top{
+display:flex;justify-content:space-between;
+align-items:end;margin-bottom:24px;gap:15px;
+}
+.section-top h2{font-size:clamp(26px,3vw,36px)}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.7;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.filters input,.filters select{
+flex:1;min-width:145px;padding:14px;
+border:1px solid var(--line);border-radius:11px;
+background:var(--card);color:var(--text);
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tour-card{
+background:var(--card);border:1px solid var(--line);
+border-radius:19px;overflow:hidden;box-shadow:var(--shadow);
+transition:.25s;animation:appear .45s ease;
+}
+.tour-card:hover{transform:translateY(-5px)}
+@keyframes appear{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+.photo{height:220px;position:relative;background:var(--surface)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-tag{
+position:absolute;top:13px;left:13px;
+background:white;color:#172033;padding:8px 12px;
+border-radius:20px;font-size:11px;font-weight:bold;
+}
+.heart{
+position:absolute;top:12px;right:12px;border:0;
+border-radius:50%;width:40px;height:40px;
+background:white;font-size:20px;
+}
+.tour-info{padding:19px}
+.tour-info h3{font-size:21px;margin-bottom:9px}
+.tour-info p{color:var(--muted);font-size:14px;line-height:1.6;min-height:44px}
+.tour-bottom{display:flex;justify-content:space-between;align-items:center;margin:18px 0}
+.tour-price{font-size:21px;font-weight:900}
+.tour-days{font-size:12px;color:var(--muted)}
+.stars{color:#efa927;font-size:14px;margin:8px 0}
+.card-actions{display:flex;gap:9px}
+.card-actions button{border:0;padding:12px;border-radius:9px}
+.add{background:var(--blue);color:white;flex:1}
+.details{background:var(--surface);color:var(--text)}
+.kyrgyz{
+display:grid;grid-template-columns:1fr 1fr;
+background:var(--surface);border-radius:24px;overflow:hidden;
+}
+.kyrgyz-image{min-height:370px}
+.kyrgyz-image img{width:100%;height:100%;object-fit:cover}
+.kyrgyz-info{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.kyrgyz-info h2{font-size:35px;margin:15px 0}
+.kyrgyz-info p{color:var(--muted);line-height:1.8;margin-bottom:20px}
+.kyrgyz-points{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.kyrgyz-points span{padding:10px 13px;background:var(--card);border-radius:20px;font-size:12px}
+.benefits,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.benefit,.step{
+background:var(--card);border:1px solid var(--line);
+border-radius:17px;padding:24px;
+}
+.emoji{font-size:29px}
+.benefit h3,.step h3{margin:13px 0}
+.benefit p,.step p{color:var(--muted);font-size:14px;line-height:1.7}
+.step-number{font-size:30px;color:var(--blue);font-weight:900}
+.panel{
+padding:25px;background:var(--surface);
+border:1px solid var(--line);border-radius:18px;
+}
+.panel h2{margin-bottom:15px}
+.panel input{
+padding:13px;border:1px solid var(--line);
+border-radius:10px;background:var(--card);
+color:var(--text);margin:10px 8px 0 0;
+}
+.row{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;padding:14px 0;
+border-bottom:1px solid var(--line);
+}
+.row button{
+padding:9px 12px;border:0;border-radius:8px;
+background:var(--card);color:var(--text);
+}
+.empty{padding:14px 0;color:var(--muted)}
+footer{
+padding:38px 7%;background:var(--surface);
+display:flex;justify-content:space-between;gap:20px;
+flex-wrap:wrap;color:var(--muted);
+}
+.modal{
+display:none;position:fixed;inset:0;z-index:40;
+background:#0009;align-items:center;justify-content:center;padding:15px;
+}
+.modal-box{
+width:100%;max-width:550px;max-height:90vh;overflow:auto;
+background:var(--card);color:var(--text);
+border-radius:20px;padding:25px;
+}
+.close{
+float:right;border:0;border-radius:9px;padding:9px 12px;
+background:var(--surface);color:var(--text);
+}
+.modal-image{width:100%;height:230px;object-fit:cover;border-radius:13px;margin:17px 0}
+.modal-box label{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.modal-box input{
+width:100%;padding:13px;margin-top:7px;
+border:1px solid var(--line);border-radius:9px;
+background:var(--surface);color:var(--text);
+}
+.total{font-size:23px;font-weight:900;margin:18px 0}
+.secondary{
+background:var(--surface);color:var(--text);
+border:0;border-radius:10px;padding:13px;
+}
+.modal-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.modal-buttons button{flex:1}
+.mobile-nav{display:none}
+@media(max-width:950px){
+.grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:10px}
+}
+@media(max-width:650px){
+header{padding:10px 4%;min-height:65px}
+nav{display:none}
+.menu-btn{display:block}
+.mobile-nav{
+position:absolute;top:65px;left:0;width:100%;
+padding:18px 6%;background:var(--bg);
+border-bottom:1px solid var(--line);
+display:none;flex-direction:column;gap:18px;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:var(--text)}
+.hero{width:92%;min-height:400px;padding:28px;margin:18px auto 50px}
+main{width:92%}
+.grid,.benefits,.steps{grid-template-columns:1fr}
+.kyrgyz{grid-template-columns:1fr}
+.kyrgyz-image{min-height:240px}
+.kyrgyz-info{padding:27px}
+.logo{font-size:22px}
+.head-actions{gap:5px}
+.icon-btn{padding:9px}
+select.lang{max-width:91px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">Travel<span>KG</span></div>
+
+<nav>
+<a href="#tours" data-i="navTours">Туры</a>
+<a href="#kyrgyzstan" data-i="navKyrgyz">Кыргызстан</a>
+<a href="#benefits" data-i="navBenefits">Преимущества</a>
+<a href="#profile" data-i="navProfile">Профиль</a>
+</nav>
+
+<div class="head-actions">
+<select class="lang" id="language" onchange="changeLanguage(this.value)">
+<option value="ru">🇷🇺 RU</option>
+<option value="ky">🇰🇬 KG</option>
+<option value="en">🇬🇧 EN</option>
+</select>
+<button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button class="icon-btn" onclick="openCart()">🛒 <span id="count">0</span></button>
+<button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+
+<div class="mobile-nav" id="mobileNav">
+<a href="#tours" onclick="toggleMenu()" data-i="navTours">Туры</a>
+<a href="#kyrgyzstan" onclick="toggleMenu()" data-i="navKyrgyz">Кыргызстан</a>
+<a href="#benefits" onclick="toggleMenu()" data-i="navBenefits">Преимущества</a>
+<a href="#profile" onclick="toggleMenu()" data-i="navProfile">Профиль</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">TRAVELKG · LUXURY EDITION</div>
+<h1 data-i="heroTitle">Мир намного ближе, чем кажется.</h1>
+<p data-i="heroText">Открой новые страны, найди вдохновение и выбери путешествие, которое запомнится надолго.</p>
+<button class="primary" onclick="document.getElementById('tours').scrollIntoView()" data-i="heroButton">Открыть направления →</button>
+</div>
+</div>
+
+<main>
+<section id="tours">
+<div class="section-top">
+<div>
+<h2 data-i="popular">Популярные направления</h2>
+<p class="subtitle" data-i="choose">Выбирай место для следующего приключения.</p>
+</div>
+<span class="subtitle">10 countries</span>
+</div>
+
+<div class="filters">
+<input id="search" placeholder="🔎 Найти страну..." oninput="renderTours()">
+<select id="category" onchange="renderTours()">
+<option value="all" data-i="all">Все направления</option>
+<option value="beach" data-i="beach">Пляж</option>
+<option value="city" data-i="city">Города</option>
+<option value="nature" data-i="nature">Природа</option>
+</select>
+<select id="sort" onchange="renderTours()">
+<option value="default" data-i="popularSort">Популярные</option>
+<option value="low" data-i="cheap">Сначала дешевле</option>
+<option value="high" data-i="expensive">Сначала дороже</option>
+</select>
+</div>
+<div class="grid" id="tourGrid"></div>
+</section>
+
+<section id="kyrgyzstan">
+<div class="kyrgyz">
+<div class="kyrgyz-image">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1000" alt="Горы Кыргызстана">
+</div>
+<div class="kyrgyz-info">
+<div class="eyebrow" style="color:var(--blue)">DISCOVER KYRGYZSTAN</div>
+<h2 data-i="kgTitle">Кыргызстан. Страна невероятной природы.</h2>
+<p data-i="kgText">Высокие горы, прозрачные озёра, зелёные долины и гостеприимство.</p>
+<div class="kyrgyz-points"><span>🏔️ Горы</span><span>🏕️ Природа</span><span>🏞️ Озёра</span></div>
+<button class="primary" onclick="showKyrgyzInfo()" data-i="kgButton">Открыть Кыргызстан →</button>
+</div>
+</div>
+</section>
+
+<section id="benefits">
+<div class="section-top"><div><h2 data-i="why">Почему TravelKG?</h2><p class="subtitle" data-i="whyText">Всё для удобного выбора путешествия.</p></div></div>
+<div class="benefits">
+<div class="benefit"><div class="emoji">🌍</div><h3 data-i="b1">Разные направления</h3><p data-i="b1t">Исследуй страны, города, пляжи и природные места.</p></div>
+<div class="benefit"><div class="emoji">🔎</div><h3 data-i="b2">Удобный поиск</h3><p data-i="b2t">Находи интересные направления с помощью фильтров.</p></div>
+<div class="benefit"><div class="emoji">💎</div><h3 data-i="b3">Стильный интерфейс</h3><p data-i="b3t">Минималистичный дизайн на разных экранах.</p></div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><div><h2 data-i="steps">Как это работает?</h2><p class="subtitle" data-i="stepsText">Всего три простых шага.</p></div></div>
+<div class="steps">
+<div class="step"><div class="step-number">01</div><h3 data-i="s1">Выбери страну</h3><p data-i="s1t">Найди направление.</p></div>
+<div class="step"><div class="step-number">02</div><h3 data-i="s2">Изучи тур</h3><p data-i="s2t">Посмотри описание и цену.</p></div>
+<div class="step"><div class="step-number">03</div><h3 data-i="s3">Добавь в корзину</h3><p data-i="s3t">Сохрани понравившиеся варианты.</p></div>
+</div>
+</section>
+
+<section>
+<div class="panel">
+<h2 data-i="favorites">❤️ Избранное</h2>
+<div id="favoritesList" class="empty">Пока здесь пусто.</div>
+</div>
+</section>
+
+<section id="myTrips">
+<div class="panel">
+<h2 data-i="myTrips">🧳 Мои путешествия</h2>
+<p class="subtitle" data-i="myTripsText">Здесь будут отображаться твои сохранённые планы путешествий.</p>
+<div id="tripsList" class="empty"></div>
+</div>
+</section>
+
+<section id="profile">
+<div class="panel">
+<h2 data-i="profile">👤 Профиль путешественника</h2>
+<p data-i="nicknameText">Придумай псевдоним.</p>
+<input id="nickname" maxlength="25" placeholder="Твой псевдоним">
+<button class="primary" onclick="saveProfile()" data-i="save">Сохранить</button>
+<p id="profileStatus" class="subtitle"></p>
+</div>
+</section>
+
+<section>
+<div class="panel">
+<h2 data-i="about">О проекте TravelKG</h2>
+<p class="subtitle" data-i="aboutText">Демонстрационный туристический сайт для знакомства с направлениями и планирования путешествий.</p>
+<p class="subtitle" data-i="warning">Цены примерные. Реальные бронирования и платежи пока не подключены.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div><div class="logo">Travel<span>KG</span></div><p class="subtitle">The world starts with a journey.</p></div>
+<div>©️ 2026 TravelKG · Luxury Edition 12.0</div>
+</footer>
+
+<div class="modal" id="detailModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('detailModal')">✕</button>
+<div id="detailContent"></div>
+</div>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('cartModal')">✕</button>
+<h2 data-i="cart">🛒 Моя корзина</h2>
+<div id="cartList"></div>
+<div class="total" id="cartTotal"></div>
+<button class="secondary" onclick="clearCart()" data-i="clear">Очистить корзину</button>
+<p class="subtitle" data-i="demo">Демонстрационная корзина. Заказы и платежи не отправляются.</p>
+</div>
+</div>
+
+<div class="modal" id="kyrgyzModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('kyrgyzModal')">✕</button>
+<h2 data-i="kgModal">🏔️ Открой Кыргызстан</h2>
+<img class="modal-image" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900" alt="Природа">
+<p class="subtitle" data-i="kgModalText">Кыргызстан — страна высоких гор, озёр и красивых долин.</p>
+<button class="primary" style="margin-top:20px" onclick="closeModal('kyrgyzModal')" data-i="ok">Понятно</button>
+</div>
+</div>
+
+<script>
+const translations={
+ru:{
+navTours:"Туры",navKyrgyz:"Кыргызстан",navBenefits:"Преимущества",navProfile:"Профиль",
+heroTitle:"Мир намного ближе, чем кажется.",
+heroText:"Открой новые страны, найди вдохновение и выбери путешествие, которое запомнится надолго.",
+heroButton:"Открыть направления →",popular:"Популярные направления",
+choose:"Выбирай место для следующего приключения.",all:"Все направления",
+beach:"Пляж",city:"Города",nature:"Природа",
+popularSort:"Популярные",cheap:"Сначала дешевле",expensive:"Сначала дороже",
+kgTitle:"Кыргызстан. Страна невероятной природы.",
+kgText:"Высокие горы, прозрачные озёра, зелёные долины и гостеприимство.",
+kgButton:"Открыть Кыргызстан →",why:"Почему TravelKG?",
+whyText:"Всё для удобного выбора путешествия.",
+b1:"Разные направления",b1t:"Исследуй страны, города, пляжи и природные места.",
+b2:"Удобный поиск",b2t:"Находи интересные направления с помощью фильтров.",
+b3:"Стильный интерфейс",b3t:"Минималистичный дизайн на разных экранах.",
+steps:"Как это работает?",stepsText:"Всего три простых шага.",
+s1:"Выбери страну",s1t:"Найди направление.",s2:"Изучи тур",s2t:"Посмотри описание и цену.",
+s3:"Добавь в корзину",s3t:"Сохрани понравившиеся варианты.",
+favorites:"❤️ Избранное",myTrips:"🧳 Мои путешествия",
+myTripsText:"Здесь будут отображаться твои сохранённые планы путешествий.",
+profile:"👤 Профиль путешественника",nicknameText:"Придумай псевдоним.",
+save:"Сохранить",about:"О проекте TravelKG",
+aboutText:"Демонстрационный туристический сайт для знакомства с направлениями и планирования путешествий.",
+warning:"Цены примерные. Реальные бронирования и платежи пока не подключены.",
+cart:"🛒 Моя корзина",clear:"Очистить корзину",
+demo:"Демонстрационная корзина. Заказы и платежи не отправляются.",
+kgModal:"🏔️ Открой Кыргызстан",
+kgModalText:"Кыргызстан — страна высоких гор, озёр и красивых долин.",
+ok:"Понятно",find:"🔎 Найти страну...",empty:"Пока здесь пусто.",
+add:"В корзину",details:"Подробнее",remove:"Убрать",
+days:"дней",people:"туристов",total:"Итого",
+capital:"Столица",currency:"Валюта",attractions:"Что посмотреть",
+plan:"Добавить в мои путешествия",planned:"Добавлено в мои путешествия",
+noResults:"Ничего не найдено.",price:"Цена за одного туриста"
+},
+ky:{
+navTours:"Турлар",navKyrgyz:"Кыргызстан",navBenefits:"Артыкчылыктар",navProfile:"Профиль",
+heroTitle:"Дүйнө сен ойлогондон да жакын.",
+heroText:"Жаңы өлкөлөрдү ач, шыктануу тап жана эсте кала турган саякатты танда.",
+heroButton:"Багыттарды көрүү →",popular:"Популярдуу багыттар",
+choose:"Кийинки саякатың үчүн жер танда.",all:"Бардык багыттар",
+beach:"Пляж",city:"Шаарлар",nature:"Жаратылыш",
+popularSort:"Популярдуу",cheap:"Арзандан кымбатка",expensive:"Кымбаттан арзанга",
+kgTitle:"Кыргызстан. Керемет жаратылыш өлкөсү.",
+kgText:"Бийик тоолор, тунук көлдөр, жашыл өрөөндөр жана меймандостук.",
+kgButton:"Кыргызстанды ачуу →",why:"Эмне үчүн TravelKG?",
+whyText:"Саякат тандоо үчүн бардык мүмкүнчүлүктөр.",
+b1:"Ар түрдүү багыттар",b1t:"Өлкөлөрдү, шаарларды жана жаратылышты изилде.",
+b2:"Ыңгайлуу издөө",b2t:"Чыпкалар аркылуу кызыктуу багыттарды тап.",
+b3:"Кооз интерфейс",b3t:"Ар кандай экрандар үчүн заманбап дизайн.",
+steps:"Бул кантип иштейт?",stepsText:"Үч жөнөкөй кадам.",
+s1:"Өлкөнү танда",s1t:"Багытты тап.",s2:"Турду изилде",s2t:"Маалыматты жана бааны көр.",
+s3:"Себетке кош",s3t:"Жаккан варианттарды сакта.",
+favorites:"❤️ Тандалгандар",myTrips:"🧳 Менин саякаттарым",
+myTripsText:"Бул жерде сакталган саякат пландарың көрсөтүлөт.",
+profile:"👤 Саякатчынын профили",nicknameText:"Өзүңө ат ойлоп тап.",
+save:"Сактоо",about:"TravelKG долбоору жөнүндө",
+aboutText:"Саякат багыттарын көрүү жана пландоо үчүн демонстрациялык сайт.",
+warning:"Баалар болжолдуу. Чыныгы брондоо жана төлөмдөр кошулган эмес.",
+cart:"🛒 Менин себетим",clear:"Себетти тазалоо",
+demo:"Демонстрациялык себет. Буйрутмалар жөнөтүлбөйт.",
+kgModal:"🏔️ Кыргызстанды ач",
+kgModalText:"Кыргызстан — бийик тоолордун, көлдөрдүн жана кооз өрөөндөрдүн өлкөсү.",
+ok:"Түшүнүктүү",find:"🔎 Өлкө издөө...",empty:"Азырынча бош.",
+add:"Себетке кошуу",details:"Толук маалымат",remove:"Өчүрүү",
+days:"күн",people:"саякатчы",total:"Жалпы",
+capital:"Борбору",currency:"Акчасы",attractions:"Көрө турган жерлер",
+plan:"Саякаттарыма кошуу",planned:"Саякаттарыңа кошулду",
+noResults:"Эч нерсе табылган жок.",price:"Бир турист үчүн баа"
+},
+en:{
+navTours:"Tours",navKyrgyz:"Kyrgyzstan",navBenefits:"Benefits",navProfile:"Profile",
+heroTitle:"The world is closer than you think.",
+heroText:"Discover new countries, find inspiration and choose an unforgettable journey.",
+heroButton:"Explore destinations →",popular:"Popular destinations",
+choose:"Choose a place for your next adventure.",all:"All destinations",
+beach:"Beach",city:"Cities",nature:"Nature",
+popularSort:"Popular",cheap:"Price: low to high",expensive:"Price: high to low",
+kgTitle:"Kyrgyzstan. A land of incredible nature.",
+kgText:"High mountains, clear lakes, green valleys and hospitality.",
+kgButton:"Discover Kyrgyzstan →",why:"Why TravelKG?",
+whyText:"Everything you need to choose a trip.",
+b1:"Many destinations",b1t:"Explore countries, cities, beaches and nature.",
+b2:"Easy search",b2t:"Find destinations using filters.",
+b3:"Beautiful interface",b3t:"A modern design for every screen.",
+steps:"How does it work?",stepsText:"Just three simple steps.",
+s1:"Choose a country",s1t:"Find a destination.",s2:"Explore the tour",s2t:"See the description and price.",
+s3:"Add to cart",s3t:"Save your favorite options.",
+favorites:"❤️ Favorites",myTrips:"🧳 My trips",
+myTripsText:"Your saved travel plans will appear here.",
+profile:"👤 Traveler profile",nicknameText:"Choose a nickname.",
+save:"Save",about:"About TravelKG",
+aboutText:"A demonstration travel website for discovering destinations and planning trips.",
+warning:"Prices are estimates. Real bookings and payments are not connected.",
+cart:"🛒 My cart",clear:"Clear cart",
+demo:"Demo cart. Orders and payments are not sent.",
+kgModal:"🏔️ Discover Kyrgyzstan",
+kgModalText:"Kyrgyzstan is a land of high mountains, lakes and beautiful valleys.",
+ok:"Got it",find:"🔎 Search country...",empty:"Nothing here yet.",
+add:"Add to cart",details:"Details",remove:"Remove",
+days:"days",people:"travelers",total:"Total",
+capital:"Capital",currency:"Currency",attractions:"Attractions",
+plan:"Add to my trips",planned:"Added to my trips",
+noResults:"No results found.",price:"Price per traveler"
+}
+};
+
+const tours=[
+{id:1,name:"Турция",en:"Turkey",ky:"Түркия",category:"beach",price:45000,days:7,stars:5,capital:"Анкара",currency:"Лира",attractions:"Стамбул, Анталия",image:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=900",description:"Море, пляжи и удивительная культура."},
+{id:2,name:"ОАЭ",en:"UAE",ky:"БАЭ",category:"city",price:65000,days:5,stars:5,capital:"Абу-Даби",currency:"Дирхам",attractions:"Дубай, Бурдж-Халифа",image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900",description:"Современные города и роскошная архитектура."},
+{id:3,name:"Италия",en:"Italy",ky:"Италия",category:"city",price:85000,days:8,stars:5,capital:"Рим",currency:"Евро",attractions:"Рим, Венеция",image:"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900",description:"История, архитектура и итальянская кухня."},
+{id:4,name:"Мальдивы",en:"Maldives",ky:"Мальдив аралдары",category:"beach",price:150000,days:7,stars:5,capital:"Мале",currency:"Руфия",attractions:"Острова, лагуны",image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900",description:"Белоснежные пляжи и лазурная вода."},
+{id:5,name:"Швейцария",en:"Switzerland",ky:"Швейцария",category:"nature",price:120000,days:6,stars:5,capital:"Берн",currency:"Франк",attractions:"Альпы, Цюрих",image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=900",description:"Величественные горы и красивые озёра."},
+{id:6,name:"Япония",en:"Japan",ky:"Япония",category:"city",price:110000,days:9,stars:5,capital:"Токио",currency:"Йена",attractions:"Токио, Киото",image:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900",description:"Технологии, традиции и необычная культура."},
+{id:7,name:"Франция",en:"France",ky:"Франция",category:"city",price:95000,days:7,stars:5,capital:"Париж",currency:"Евро",attractions:"Эйфелева башня, Лувр",image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900",description:"Романтика Парижа и искусство."},
+{id:8,name:"Египет",en:"Egypt",ky:"Египет",category:"beach",price:55000,days:7,stars:5,capital:"Каир",currency:"Фунт",attractions:"Пирамиды, Красное море",image:"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=900",description:"Древняя история и отдых у моря."},
+{id:9,name:"Кыргызстан",en:"Kyrgyzstan",ky:"Кыргызстан",category:"nature",price:18000,days:4,stars:5,capital:"Бишкек",currency:"Сом",attractions:"Иссык-Куль, Ала-Арча",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900",description:"Горы, озёра и невероятная природа."},
+{id:10,name:"Таиланд",en:"Thailand",ky:"Таиланд",category:"beach",price:75000,days:8,stars:5,capital:"Бангкок",currency:"Бат",attractions:"Пхукет, Бангкок",image:"https://images.unsplash.com/photo-1528181304800-259b08848526?w=900",description:"Тропические острова и яркая культура."}
+];
+
+let cart=[];
+let favorites=[];
+let trips=[];
+let language="ru";
+
+function t(key){
+return translations[language]?.[key]||translations.ru[key]||key;
+}
+
+function tourName(tour){
+return language==="en"?tour.en:language==="ky"?tour.ky:tour.name;
+}
+
+function renderTours(){
+const query=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("category").value;
+const sort=document.getElementById("sort").value;
+let list=tours.filter(tour=>{
+const matchesName=[tour.name,tour.en,tour.ky].some(name=>name.toLowerCase().includes(query));
+return matchesName&&(category==="all"||tour.category===category);
+});
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+document.getElementById("tourGrid").innerHTML=list.length?list.map(tour=>`
+<article class="tour-card">
+<div class="photo">
+<img src="${tour.image}" alt="${tourName(tour)}" loading="lazy">
+<span class="photo-tag">${tour.days} ${t("days")}</span>
+<button class="heart" onclick="toggleFavorite(${tour.id})">${favorites.includes(tour.id)?"❤️":"♡"}</button>
+</div>
+<div class="tour-info">
+<h3>${tourName(tour)}</h3>
+<div class="stars">★★★★★</div>
+<p>${tour.description}</p>
+<div class="tour-bottom">
+<div class="tour-price">${tour.price.toLocaleString("ru-RU")} сом</div>
+<div class="tour-days">${tour.days} ${t("days")}</div>
+</div>
+<div class="card-actions">
+<button class="add" onclick="addToCart(${tour.id})">${t("add")}</button>
+<button class="details" onclick="showDetails(${tour.id})">${t("details")}</button>
+</div>
+</div>
+</article>`).join(""):`<p class="empty">${t("noResults")}</p>`;
+}
+
+function addToCart(id){
+const item=cart.find(x=>x.id===id);
+if(item)item.quantity++;
+else cart.push({id,quantity:1});
+updateCart();
+alert(language==="en"?"Added to cart!":"Добавлено в корзину!");
+}
+
+function updateCart(){
+document.getElementById("count").textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
+const list=document.getElementById("cartList");
+if(!cart.length){
+list.innerHTML=`<p class="empty">${t("empty")}</p>`;
+document.getElementById("cartTotal").textContent="";
+return;
+}
+list.innerHTML=cart.map(item=>{
+const tour=tours.find(x=>x.id===item.id);
+return `<div class="row">
+<div><b>${tourName(tour)}</b><br>${tour.price.toLocaleString("ru-RU")} сом × ${item.quantity}</div>
+<div>
+<button onclick="changeQuantity(${item.id},-1)">−</button>
+<button onclick="changeQuantity(${item.id},1)">+</button>
+<button onclick="removeFromCart(${item.id})">✕</button>
+</div></div>`;
+}).join("");
+const total=cart.reduce((sum,item)=>sum+tours.find(x=>x.id===item.id).price*item.quantity,0);
+document.getElementById("cartTotal").textContent=t("total")+": "+total.toLocaleString("ru-RU")+" сом";
+}
+
+function changeQuantity(id,amount){
+const item=cart.find(x=>x.id===id);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+updateCart();
+}
+
+function removeFromCart(id){
+cart=cart.filter(x=>x.id!==id);
+updateCart();
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+
+function openCart(){
+updateCart();
+document.getElementById("cartModal").style.display="flex";
+}
+
+function toggleFavorite(id){
+favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);
+renderTours();
+renderFavorites();
+}
+
+function renderFavorites(){
+const box=document.getElementById("favoritesList");
+if(!favorites.length){box.textContent=t("empty");box.className="empty";return;}
+box.className="";
+box.innerHTML=favorites.map(id=>{
+const tour=tours.find(x=>x.id===id);
+return `<div class="row"><b>${tourName(tour)}</b><button onclick="toggleFavorite(${id})">${t("remove")}</button></div>`;
+}).join("");
+}
+
+function showDetails(id){
+const tour=tours.find(x=>x.id===id);
+document.getElementById("detailContent").innerHTML=`
+<h2>${tourName(tour)}</h2>
+<img class="modal-image" src="${tour.image}" alt="${tourName(tour)}">
+<p>${tour.description}</p>
+<p class="subtitle">${t("capital")}: ${tour.capital}</p>
+<p class="subtitle">${t("currency")}: ${tour.currency}</p>
+<p class="subtitle">${t("attractions")}: ${tour.attractions}</p>
+<p class="total">${tour.price.toLocaleString("ru-RU")} сом</p>
+<div class="modal-buttons">
+<button class="primary" onclick="addToCart(${id})">${t("add")}</button>
+<button class="secondary" onclick="addToTrips(${id})">${t("plan")}</button>
+</div>`;
+document.getElementById("detailModal").style.display="flex";
+}
+
+function addToTrips(id){
+if(!trips.includes(id))trips.push(id);
+renderTrips();
+alert(t("planned"));
+}
+
+function renderTrips(){
+const box=document.getElementById("tripsList");
+if(!trips.length){box.textContent=t("empty");box.className="empty";return;}
+box.className="";
+box.innerHTML=trips.map(id=>{
+const tour=tours.find(x=>x.id===id);
+return `<div class="row"><b>${tourName(tour)}</b><button onclick="removeTrip(${id})">${t("remove")}</button></div>`;
+}).join("");
+}
+
+function removeTrip(id){
+trips=trips.filter(x=>x!==id);
+renderTrips();
+}
+
+function changeLanguage(lang){
+language=lang;
+document.querySelectorAll("[data-i]").forEach(element=>{
+const key=element.dataset.i;
+if(translations[language][key])element.textContent=translations[language][key];
+});
+document.getElementById("search").placeholder=t("find");
+renderTours();
+renderFavorites();
+renderTrips();
+updateCart();
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+const dark=document.body.classList.contains("dark");
+document.getElementById("themeBtn").textContent=dark?"☀️":"🌙";
+localStorage.setItem("travelTheme",dark?"dark":"light");
+}
+
+function toggleMenu(){
+document.getElementById("mobileNav").classList.toggle("open");
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+
+function showKyrgyzInfo(){
+document.getElementById("kyrgyzModal").style.display="flex";
+}
+
+function saveProfile(){
+const nickname=document.getElementById("nickname").value.trim();
+if(!nickname){
+document.getElementById("profileStatus").textContent="Введите псевдоним.";
+return;
+}
+localStorage.setItem("travelNickname",nickname);
+document.getElementById("profileStatus").textContent="Профиль сохранён!";
+}
+
+function loadProfile(){
+const nickname=localStorage.getItem("travelNickname");
+if(nickname)document.getElementById("nickname").value=nickname;
+}
+
+function init(){
+if(localStorage.getItem("travelTheme")==="dark"){
+document.body.classList.add("dark");
+document.getElementById("themeBtn").textContent="☀️";
+}
+renderTours();
+renderFavorites();
+renderTrips();
+updateCart();
+loadProfile();
+document.getElementById("search").placeholder=t("find");
+}
+
+window.addEventListener("click",event=>{
+["detailModal","cartModal","kyrgyzModal"].forEach(id=>{
+const modal=document.getElementById(id);
+if(event.target===modal)modal.style.display="none";
+});
+});
+
+init();
+</script>
+</body>
+</html>
